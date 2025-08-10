@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "client/**/*",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "https://youtube-view-bot-backend.replit.dev/api/$1"
+    },
+    {
+      "src": "/start",
+      "dest": "https://youtube-view-bot-backend.replit.dev/start"
+    },
+    {
+      "src": "/health",
+      "dest": "https://youtube-view-bot-backend.replit.dev/health"
+    },
+    {
+      "src": "/socket.io/(.*)",
+      "dest": "https://youtube-view-bot-backend.replit.dev/socket.io/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/client/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, PUT, DELETE, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+        }
+      ]
+    }
+  ]
+}

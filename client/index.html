@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube View Bot - Ultra Maximum System</title>
+    <meta name="description" content="Ultra-hyper-intelligent YouTube view bot with 25-stage registration, 15 parallel processing, and maximum effectiveness">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(66, 66, 66, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(44, 44, 44, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(33, 33, 33, 0.2) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .mesh-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #1a1a1a, #2d2d2d, #1a1a1a, #2d2d2d);
+            background-size: 400% 400%;
+            animation: meshMove 20s ease infinite;
+            opacity: 0.5;
+            z-index: -2;
+        }
+
+        @keyframes meshMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem 2rem;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #cccccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 2rem 2rem;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #cccccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #888888;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stats-banner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666666;
+            font-size: 0.9rem;
+        }
+
+        .bot-panel {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            margin-bottom: 2rem;
+        }
+
+        .panel-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #cccccc;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .input-field::placeholder {
+            color: #555555;
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            color: #000000;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .start-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .button-shine {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .start-button:hover .button-shine {
+            left: 100%;
+        }
+
+        .status-panel {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            display: none;
+        }
+
+        .status-panel.active {
+            display: block;
+        }
+
+        .status-title {
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .live-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .live-stat {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .live-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.25rem;
+        }
+
+        .live-stat-label {
+            color: #888888;
+            font-size: 0.8rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffffff, #cccccc);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .log-container {
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .log-entry {
+            color: #cccccc;
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.02);
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-size: 0.85rem;
+            border-left: 2px solid #ffffff;
+        }
+
+        .connection-status {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 101;
+        }
+
+        .connection-status.connected {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .connection-status.disconnected {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ffffff;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="mesh-gradient"></div>
+    
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fab fa-youtube"></i> YouTube View Bot
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="hero-section">
+            <h1 class="hero-title">Ultra Maximum View Bot</h1>
+            <p class="hero-subtitle">
+                Advanced 25-stage registration system with 15 parallel processing for ultimate effectiveness
+            </p>
+        </div>
+
+        <div class="stats-banner">
+            <div class="stat-card">
+                <div class="stat-number">25</div>
+                <div class="stat-label">Stage Registration</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Parallel Processing</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">200s</div>
+                <div class="stat-label">Ultra Validation</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">0.025s</div>
+                <div class="stat-label">Precision Tracking</div>
+            </div>
+        </div>
+
+        <div class="bot-panel">
+            <h2 class="panel-title">Start View Bot Session</h2>
+
+            <form id="viewBotForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="videoUrl"><i class="fas fa-link"></i> YouTube Video URL</label>
+                        <input type="url" id="videoUrl" name="videoUrl" 
+                               class="input-field"
+                               placeholder="https://www.youtube.com/watch?v=..." 
+                               required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="viewCount"><i class="fas fa-eye"></i> Number of Views (1-100)</label>
+                        <input type="number" id="viewCount" name="viewCount" 
+                               class="input-field"
+                               min="1" max="100" value="10" 
+                               required>
+                    </div>
+                </div>
+
+                <button type="submit" class="start-button" id="startBtn">
+                    <div class="button-shine"></div>
+                    <i class="fas fa-rocket"></i> Start Ultra View Bot
+                </button>
+            </form>
+        </div>
+
+        <div class="status-panel" id="statusPanel">
+            <div class="status-title">Ultra-Maximum Bot Status</div>
+            
+            <div class="live-stats">
+                <div class="live-stat">
+                    <div class="live-stat-value" id="completedViews">0</div>
+                    <div class="live-stat-label">Completed</div>
+                </div>
+                <div class="live-stat">
+                    <div class="live-stat-value" id="activeViews">0</div>
+                    <div class="live-stat-label">Active</div>
+                </div>
+                <div class="live-stat">
+                    <div class="live-stat-value" id="successRate">0%</div>
+                    <div class="live-stat-label">Success Rate</div>
+                </div>
+                <div class="live-stat">
+                    <div class="live-stat-value" id="liveCount">0</div>
+                    <div class="live-stat-label">Live Count</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="log-container" id="logContainer">
+                <!-- Log entries will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="connection-status" id="apiStatus">Connecting...</div>
+
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script>
+        // Configuration - Backend URL (Replit hosted - working backend)
+        const API_BASE = window.location.origin;
+        
+        let socket;
+        let isConnected = false;
+        let currentSession = null;
+        
+        // DOM Elements
+        const form = document.getElementById('viewBotForm');
+        const startBtn = document.getElementById('startBtn');
+        const statusPanel = document.getElementById('statusPanel');
+        const logContainer = document.getElementById('logContainer');
+        const apiStatus = document.getElementById('apiStatus');
+        const progressFill = document.getElementById('progressFill');
+        
+        // Stats elements
+        const completedViewsEl = document.getElementById('completedViews');
+        const activeViewsEl = document.getElementById('activeViews');
+        const successRateEl = document.getElementById('successRate');
+        const liveCountEl = document.getElementById('liveCount');
+        
+        // Initialize socket connection
+        function initSocket() {
+            socket = io(API_BASE);
+            
+            socket.on('connect', () => {
+                isConnected = true;
+                updateApiStatus(true);
+                addLog('🟢 Connected to ultra-maximum bot server');
+            });
+            
+            socket.on('disconnect', () => {
+                isConnected = false;
+                updateApiStatus(false);
+                addLog('🔴 Disconnected from server');
+            });
+            
+            socket.on('bot_update', (data) => {
+                addLog(data.message);
+            });
+            
+            socket.on('view_completed', (data) => {
+                updateStats(data);
+            });
+            
+            socket.on('live_count_update', (data) => {
+                liveCountEl.textContent = data.count || '0';
+                addLog(`📊 Live Count: ${data.count} at ${data.timestamp}`);
+            });
+            
+            socket.on('bot_finished', (data) => {
+                addLog('🎉 Ultra-maximum bot session completed!');
+                startBtn.disabled = false;
+                startBtn.innerHTML = '<i class="fas fa-rocket"></i> Start Ultra View Bot';
+                currentSession = null;
+            });
+        }
+        
+        // Update API status indicator
+        function updateApiStatus(connected) {
+            if (connected) {
+                apiStatus.textContent = 'Connected';
+                apiStatus.className = 'api-status connected';
+            } else {
+                apiStatus.textContent = 'Disconnected';
+                apiStatus.className = 'api-status disconnected';
+            }
+        }
+        
+        // Add log entry
+        function addLog(message) {
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logContainer.appendChild(logEntry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        // Update statistics
+        function updateStats(data) {
+            if (data.completed !== undefined) {
+                completedViewsEl.textContent = data.completed;
+            }
+            if (data.active !== undefined) {
+                activeViewsEl.textContent = data.active;
+            }
+            if (data.total !== undefined && data.completed !== undefined) {
+                const progress = (data.completed / data.total) * 100;
+                progressFill.style.width = progress + '%';
+                successRateEl.textContent = Math.round(progress) + '%';
+            }
+        }
+        
+        // Handle form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!isConnected) {
+                alert('Not connected to server. Please wait and try again.');
+                return;
+            }
+            
+            const formData = new FormData(form);
+            const videoUrl = formData.get('videoUrl');
+            const viewCount = parseInt(formData.get('viewCount'));
+            
+            if (!videoUrl || !viewCount) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Show status panel
+            statusPanel.classList.add('active');
+            
+            // Disable start button
+            startBtn.disabled = true;
+            startBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Starting Ultra Bot...';
+            
+            // Reset stats
+            completedViewsEl.textContent = '0';
+            activeViewsEl.textContent = '0';
+            successRateEl.textContent = '0%';
+            liveCountEl.textContent = '0';
+            progressFill.style.width = '0%';
+            logContainer.innerHTML = '';
+            
+            try {
+                const response = await fetch(`${API_BASE}/start`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        url: videoUrl,
+                        views: viewCount
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    currentSession = result.sessionId;
+                    addLog('🚀 Ultra-maximum bot session started successfully!');
+                    startBtn.innerHTML = '<i class="fas fa-cog fa-spin"></i> Ultra Bot Running...';
+                } else {
+                    throw new Error(result.error || 'Failed to start bot');
+                }
+                
+            } catch (error) {
+                addLog(`❌ Error: ${error.message}`);
+                startBtn.disabled = false;
+                startBtn.innerHTML = '<i class="fas fa-rocket"></i> Start Ultra View Bot';
+            }
+        });
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initSocket();
+            addLog('🚀 Ultra-maximum YouTube view bot initialized');
+        });
+    </script>
+</body>
+</html>

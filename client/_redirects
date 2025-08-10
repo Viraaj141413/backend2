@@ -1,0 +1,5 @@
+/api/* https://youtube-view-bot-backend.replit.dev/api/:splat 200
+/start https://youtube-view-bot-backend.replit.dev/start 200
+/health https://youtube-view-bot-backend.replit.dev/health 200
+/socket.io/* https://youtube-view-bot-backend.replit.dev/socket.io/:splat 200
+/* /index.html 200
